@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang lld make dpkg-dev xz-utils unzip curl git libtinfo5 jq
+          sudo apt-get install -y build-essential clang lld make dpkg-dev xz-utils unzip curl git libtinfo5
 
       - name: Setup Theos
         run: |
@@ -43,25 +43,13 @@ jobs:
         env:
           IOS_TOOLCHAIN_URL: ${{ secrets.IOS_TOOLCHAIN_URL || vars.IOS_TOOLCHAIN_URL }}
         run: |
-          TOOLCHAIN_DIR="$HOME/theos/toolchain/linux/iphone"
-          mkdir -p "$TOOLCHAIN_DIR"
-
           if [ -z "$IOS_TOOLCHAIN_URL" ]; then
-            RELEASES_JSON=$(curl -fsSL https://api.github.com/repos/theos/toolchain/releases || true)
-            if [ -n "$RELEASES_JSON" ]; then
-              IOS_TOOLCHAIN_URL=$(printf '%s' "$RELEASES_JSON" \
-                | jq -r '.. | .browser_download_url? // empty' \
-                | grep -iE 'linux.*\.(tar\.(xz|gz|bz2)|tgz|zip)$' \
-                | head -n 1 || true)
-            fi
-          fi
-
-          if [ -z "$IOS_TOOLCHAIN_URL" ]; then
-            echo "No IOS_TOOLCHAIN_URL secret/var and no Linux toolchain release asset found."
-            echo "Upload your toolchain archive to a GitHub Release and set IOS_TOOLCHAIN_URL in Secrets."
+            echo "Missing IOS_TOOLCHAIN_URL. Upload your Linux iPhone toolchain archive to GitHub Releases and set IOS_TOOLCHAIN_URL in Secrets."
             exit 1
           fi
 
+          TOOLCHAIN_DIR="$HOME/theos/toolchain/linux/iphone"
+          mkdir -p "$TOOLCHAIN_DIR"
           curl -fsSL "$IOS_TOOLCHAIN_URL" -o /tmp/toolchain.archive
           mkdir -p /tmp/tc_extract
           case "$IOS_TOOLCHAIN_URL" in
