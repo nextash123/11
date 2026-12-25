@@ -1,0 +1,8 @@
+{
+  "managed_call": "passed",
+  "player_dictionary": "passed",
+  "guest_reset": "passed",
+  "identity": "passed",
+  "identity_byte_mutations_rejected": 45,
+  "iphone_runtime_tested": false
+}

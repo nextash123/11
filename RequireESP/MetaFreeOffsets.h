@@ -1,0 +1,69 @@
+// OB56: exact user-supplied UnityFramework + global-metadata.dat (v31).
+// Generated from per-assembly method tokens; no previous-build RVAs retained.
+#pragma once
+#include <cstdint>
+namespace MetaFree {
+static constexpr uint64_t kPreferredImageBase = UINT64_C(0x0);
+static constexpr uint8_t kTargetUUID[16] = {0x58,0xbe,0xd7,0x49,0xd1,0x78,0x30,0x3a,0xa6,0x6e,0x5b,0x9b,0x51,0x3b,0x92,0xbc};
+static constexpr char kTargetVersion[] = "OB56 (supplied binary)";
+static constexpr char kTargetBundleIdentifier[] = "not provided (no Info.plist)";
+static constexpr bool kBuiltInAutoFireVerified = false;
+static constexpr uintptr_t kPlayerDictionaryFieldOffset = 0x148;
+static constexpr uintptr_t CameraGetMain = 0x8D444B8; // UnityEngine.Camera.get_main
+static constexpr uintptr_t CameraWorldToScreenPoint = 0x8D43DC4; // UnityEngine.Camera.WorldToScreenPoint
+static constexpr uintptr_t CameraWorldToViewportPoint = 0x8D43E38; // UnityEngine.Camera.WorldToViewportPoint
+static constexpr uintptr_t ComponentGetGameObject = 0x8D9AA70; // UnityEngine.Component.get_gameObject
+static constexpr uintptr_t ComponentGetTransform = 0x8D9AA20; // UnityEngine.Component.get_transform
+static constexpr uintptr_t CurrentLocalPlayer = 0x5DB83E4; // COW.GameFacade.CurrentLocalPlayer
+static constexpr uintptr_t CurrentMatch = 0x5DB7F50; // COW.GameFacade.CurrentMatch
+static constexpr uintptr_t GetAutoFire = 0x0; // Previously inactive: no OB56 runtime feature validation
+static constexpr uintptr_t GetHeadCollider = 0x5B1A3A8; // COW.GamePlay.Player.get_HeadCollider
+static constexpr uintptr_t GetHeadTF = 0x5BB5D34; // COW.GamePlay.Player.GetHeadTF
+static constexpr uintptr_t GetHipTF = 0x5BB5EE4; // COW.GamePlay.Player.GetHipTF
+static constexpr uintptr_t GetHp = 0x5B93E38; // COW.GamePlay.Player.get_CurHP
+static constexpr uintptr_t GetLeftAnkleTF = 0x5BB632C; // COW.GamePlay.Player.GetLeftAnkleTF
+static constexpr uintptr_t GetLeftForeArmTF = 0x5B1B580; // COW.GamePlay.Player.get_LeftForeArmTF
+static constexpr uintptr_t GetLeftHandTF = 0x5B1B378; // COW.GamePlay.Player.get_LeftHandTF
+static constexpr uintptr_t GetLeftToeTF = 0x5BB6544; // COW.GamePlay.Player.GetLeftToeTF
+static constexpr uintptr_t GetMaxHp = 0x5AF5B4C; // COW.GamePlay.Player.get_MaxHP
+static constexpr uintptr_t GetNickName = 0x5B15AF4; // COW.GamePlay.Player.get_NickName
+static constexpr uintptr_t GetRightAnkleTF = 0x5BB6438; // COW.GamePlay.Player.GetRightAnkleTF
+static constexpr uintptr_t GetRightForeArmTF = 0x5B1B684; // COW.GamePlay.Player.get_RightForeArmTF
+static constexpr uintptr_t GetRightHandTF = 0x5B1B47C; // COW.GamePlay.Player.get_RightHandTF
+static constexpr uintptr_t GetRightToeTF = 0x5BB665C; // COW.GamePlay.Player.GetRightToeTF
+static constexpr uintptr_t GetWeaponOnHand = 0x5AF9898; // COW.GamePlay.Player.GetWeaponOnHand
+static constexpr uintptr_t GetVelocity = 0x5B40618; // COW.GamePlay.Player.GetVelocity
+static constexpr uintptr_t IsDieing = 0x5B03378; // COW.GamePlay.Player.get_IsDieing
+static constexpr uintptr_t IsMoving = 0x5B0F004; // COW.GamePlay.Player.IsMoving
+static constexpr uintptr_t IsGrounded = 0x5B6F2F0; // COW.GamePlay.Player.IsGrounded
+static constexpr uintptr_t IsInVehicle = 0x5B03640; // COW.GamePlay.Player.IsInVehicle
+static constexpr uintptr_t IsParachuting = 0x5B033D8; // COW.GamePlay.Player.get_IsParachuting
+static constexpr uintptr_t IsSwimming = 0x5B0330C; // COW.GamePlay.Player.get_IsSwimming
+static constexpr uintptr_t ResetSwapWeaponTime = 0x5B1C25C; // COW.GamePlay.Player.ResetSwapWeaponTime
+static constexpr uintptr_t IsFiring = 0x5B05490; // COW.GamePlay.Player.IsFiring
+static constexpr uintptr_t IsLocalTeammate = 0x5B3D6FC; // COW.GamePlay.Player.IsLocalTeammate
+static constexpr uintptr_t IsSighting = 0x5B0F4BC; // COW.GamePlay.Player.get_IsSighting
+static constexpr uintptr_t IsVisible = 0x5B21214; // COW.GamePlay.Player.IsVisible
+static constexpr uintptr_t OnFireModeChanged = 0x0; // Previously inactive: feature behavior unverified
+static constexpr uintptr_t PlayerNetworkStartFiring = 0x0; // Requires PlayerNetwork instance; remains unbound
+static constexpr uintptr_t PlayerNetworkStopFire = 0x0; // Requires PlayerNetwork instance; remains unbound
+static constexpr uintptr_t PlayerNetworkTakeDamage = 0x0; // Legacy damage identifier/layout not validated
+static constexpr uintptr_t RequestLogout = 0x0; // OB56 signature has four parameters; legacy caller has two
+static constexpr uintptr_t ResetGuest = 0x0; // Manager instance and call context not validated
+static constexpr uintptr_t SetAimRotation = 0x5B1C3E0; // COW.GamePlay.Player.SetAimRotation
+static constexpr uintptr_t SetAutoFire = 0x0; // Previously inactive: no OB56 runtime feature validation
+static constexpr uintptr_t StartFiring = 0x5B9B04C; // COW.GamePlay.Player.StartFiring
+static constexpr uintptr_t StopFire = 0x5B9B590; // COW.GamePlay.Player.StopFire
+static constexpr uintptr_t TransformGetForward = 0x8DAA85C; // UnityEngine.Transform.get_forward
+static constexpr uintptr_t TransformGetPosition = 0x8DA9F3C; // UnityEngine.Transform.get_position
+static constexpr uintptr_t TransformSetPosition = 0x8DAA004; // UnityEngine.Transform.set_position
+static constexpr uintptr_t GetHipWorldPosition = 0x0; // No matching Player method; use the verified GetHipTF path
+static constexpr uintptr_t ObjectGetClass = 0xA0172DC; // il2cpp_object_get_class, C ABI (no MethodInfo)
+static constexpr uintptr_t ClassGetField = 0xA016934; // il2cpp_class_get_field_from_name, C ABI (no MethodInfo)
+static constexpr uintptr_t FieldGetOffset = 0xA017030; // il2cpp_field_get_offset, C ABI (no MethodInfo)
+static constexpr uintptr_t ClassGetElement = 0xA016918; // il2cpp_class_get_element_class, C ABI (no MethodInfo)
+static constexpr uintptr_t ClassValueSize = 0xA016978; // il2cpp_class_value_size, C ABI (no MethodInfo)
+static constexpr uintptr_t ArrayLength = 0xA0168C0; // il2cpp_array_length, C ABI (no MethodInfo)
+static constexpr uintptr_t ArrayHeaderSize = 0xA0171D0; // il2cpp_array_object_header_size, C ABI (no MethodInfo)
+static constexpr uintptr_t ObjectHeaderSize = 0xA0171C8; // il2cpp_object_header_size, C ABI (no MethodInfo)
+} // namespace MetaFree

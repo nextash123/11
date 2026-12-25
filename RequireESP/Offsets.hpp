@@ -1,0 +1,51 @@
+#pragma once
+#include <cstdint>
+// Local OB56 constants; no remote configuration. See reports/ob56_mapping.json.
+struct Offsets {
+    static constexpr uintptr_t get_main = 0x8D444B8;
+    static constexpr uintptr_t get_transform = 0x8D9AA20;
+    static constexpr uintptr_t get_transformNode = 0x714D934;
+    static constexpr uintptr_t WorldToViewpoint = 0x8D43E38;
+    static constexpr uintptr_t get_position = 0x8DA9F3C;
+    static constexpr uintptr_t Team = 0x5B3D6FC;
+    static constexpr uintptr_t Local = 0x5ADA6F0;
+    static constexpr uintptr_t Nickname = 0x5B15AF4;
+    static constexpr uintptr_t get_HP = 0x5B93E38;
+    static constexpr uintptr_t get_maxHP = 0x5AF5B4C;
+    static constexpr uintptr_t get_IsDieing = 0x5B03378;
+    static constexpr uintptr_t get_IsVisible = 0x5B21214;
+    static constexpr uintptr_t GetLocalPlayer = 0x5DB83E4;
+    static constexpr uintptr_t CurrentMatch = 0x5DB7F50;
+    static constexpr uintptr_t GetRotation = 0x8DAA22C;
+    static constexpr uintptr_t GetAimRotation = 0x5B09A1C;
+    static constexpr uintptr_t get_IsSighting = 0x5B0F4BC;
+    static constexpr uintptr_t get_IsFiring = 0x5B05490;
+    static constexpr uintptr_t WorldToScreenPoint = 0x8D43DC4;
+    static constexpr uintptr_t GetHeadPositions = 0x5BB5D34;
+    static constexpr uintptr_t GetForward = 0x8DAA85C;
+    static constexpr uintptr_t Player_GetHeadCollider = 0x5B1A3A8;
+    static constexpr uintptr_t set_aim = 0x5B1C3E0;
+    static constexpr uintptr_t IsAvatarReady = 0x5B1683C;
+    static constexpr uintptr_t HipTF = 0x5BB5EE4;
+    static constexpr uintptr_t LeftShoulderTF = 0x5CD9394;
+    static constexpr uintptr_t RightShoulderTF = 0x5CD9500;
+    static constexpr uintptr_t LeftAnkleTF = 0x5BB632C;
+    static constexpr uintptr_t RightAnkleTF = 0x5BB6438;
+    static constexpr uintptr_t LeftToeTF = 0x5BB6544;
+    static constexpr uintptr_t RightToeTF = 0x5BB665C;
+    static constexpr uintptr_t LeftHandTF = 0x5B1B378;
+    static constexpr uintptr_t RightHandTF = 0x5B1B47C;
+    static constexpr uintptr_t LeftForeArmTF = 0x5B1B580;
+    static constexpr uintptr_t RightForeArmTF = 0x5B1B684;
+    static constexpr uintptr_t ResetSwapWeaponTime = 0x5B1C25C;
+    static constexpr uintptr_t GuestManager = 0x7333464;
+    static constexpr uintptr_t ResetGuest = 0x7334E68;
+    static constexpr uintptr_t CameraMain = 0x460;
+    static constexpr uintptr_t IsClientBot = 0x518;
+    static constexpr uintptr_t MatchPlayers = 0x148;
+    static constexpr uintptr_t GuestSDKBind = 0x78;
+    static constexpr uintptr_t Camera_main = 0x8D444B8;
+    static constexpr uintptr_t Component_GetTransform = 0x8D9AA20;
+    static constexpr uintptr_t Transform_GetPosition = 0x8DA9F3C;
+    static constexpr uintptr_t get_isLocalTeam = 0x5B3D6FC;
+};

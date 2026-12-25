@@ -1,0 +1,27 @@
+{
+  "filename": "FF_Panel_5656_Monite_OB56_NO_API.dylib",
+  "size_bytes": 2010280,
+  "sha256": "6d01c22d1ce1f3941cad6d3920d96309278941040bf2d866dcfbf340b3e351ae",
+  "format": "Mach-O arm64 MH_DYLIB",
+  "minimum_ios": "15.0",
+  "sdk": "16.5",
+  "embedded_code_signature": false,
+  "dependencies": [
+    "/System/Library/Frameworks/UIKit.framework/UIKit",
+    "/System/Library/Frameworks/Foundation.framework/Foundation",
+    "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+    "/usr/lib/libobjc.A.dylib",
+    "/System/Library/Frameworks/QuartzCore.framework/QuartzCore",
+    "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics",
+    "/System/Library/Frameworks/CoreText.framework/CoreText",
+    "/System/Library/Frameworks/Metal.framework/Metal",
+    "/System/Library/Frameworks/MetalKit.framework/MetalKit",
+    "/usr/lib/libc++.1.dylib",
+    "/usr/lib/libSystem.B.dylib"
+  ],
+  "activation_api_present": false,
+  "methods_mapped": 38,
+  "fields_mapped": 4,
+  "target_game_uuid": "58bed749-d178-303a-a66e-5b9b513b92bc",
+  "iphone_runtime_tested": false
+}
