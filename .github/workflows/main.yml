@@ -38,6 +38,29 @@ jobs:
           fi
           ls -la "$HOME/theos/sdks"
 
+      - name: Install iOS Toolchain
+        run: |
+          TOOLCHAIN_DIR="$HOME/theos/toolchain/linux/iphone"
+          mkdir -p "$TOOLCHAIN_DIR"
+          TOOLCHAIN_URL="${{ secrets.IOS_TOOLCHAIN_URL || vars.IOS_TOOLCHAIN_URL }}"
+          if [ -z "$TOOLCHAIN_URL" ]; then
+            echo "Set IOS_TOOLCHAIN_URL in Secrets or Variables (linux/iphone toolchain archive)"
+            exit 1
+          fi
+          curl -fsSL "$TOOLCHAIN_URL" -o /tmp/toolchain.archive
+          case "$TOOLCHAIN_URL" in
+            *.zip) unzip -q /tmp/toolchain.archive -d /tmp/tc_extract ;;
+            *) mkdir -p /tmp/tc_extract && tar -xf /tmp/toolchain.archive -C /tmp/tc_extract ;;
+          esac
+          if [ -d "/tmp/tc_extract/bin" ]; then
+            cp -r /tmp/tc_extract/* "$TOOLCHAIN_DIR/"
+          else
+            SUBDIR=$(find /tmp/tc_extract -mindepth 1 -maxdepth 2 -type d -name "bin" -exec dirname {} \; | head -n 1)
+            [ -n "$SUBDIR" ] && cp -r "$SUBDIR"/* "$TOOLCHAIN_DIR/"
+          fi
+          chmod -R +x "$TOOLCHAIN_DIR/bin"
+          ls -la "$TOOLCHAIN_DIR/bin/clang"
+
       - name: Build
         run: |
           export THEOS="$HOME/theos"
