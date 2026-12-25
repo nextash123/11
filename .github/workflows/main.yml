@@ -24,19 +24,20 @@ jobs:
 
       - name: Install iOS SDK
         run: |
-          mkdir -p "$HOME/theos/sdks"
-          if [ -n "${{ secrets.IOS_SDK_URL }}" ]; then
-            curl -fsSL "${{ secrets.IOS_SDK_URL }}" -o /tmp/sdk.archive
-            case "${{ secrets.IOS_SDK_URL }}" in
-              *.zip) unzip -q /tmp/sdk.archive -d "$HOME/theos/sdks" ;;
-              *) tar -xf /tmp/sdk.archive -C "$HOME/theos/sdks" ;;
-            esac
-          elif [ -d "sdks" ]; then
-            cp -r sdks/* "$HOME/theos/sdks/"
-          else
-            echo "Missing IOS_SDK_URL secret and no local sdks/ folder in repo"
+          SDK_URL="${{ secrets.IOS_SDK_URL }}"
+          if [ -z "$SDK_URL" ]; then
+            SDK_URL="${{ vars.IOS_SDK_URL }}"
+          fi
+          if [ -z "$SDK_URL" ]; then
+            echo "Set IOS_SDK_URL in Secrets or Variables"
             exit 1
           fi
+          mkdir -p "$HOME/theos/sdks"
+          curl -fsSL "$SDK_URL" -o /tmp/sdk.archive
+          case "$SDK_URL" in
+            *.zip) unzip -q /tmp/sdk.archive -d "$HOME/theos/sdks" ;;
+            *) tar -xf /tmp/sdk.archive -C "$HOME/theos/sdks" ;;
+          esac
           ls -la "$HOME/theos/sdks"
 
       - name: Build
