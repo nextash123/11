@@ -1,0 +1,26 @@
+name: Build Dylib
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld make dpkg-dev libtinfo5
+
+      - name: Setup Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          # // FILL: obtain this from your toolchain/SDK release and extract into $HOME/theos/toolchain/linux/iphone and $HOME/theos/sdks
+
+      - name: Build
+        run: |
+          chmod +x Make.sh
+          ./Make.sh
