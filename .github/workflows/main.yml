@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang lld make dpkg-dev xz-utils unzip curl libtinfo5
+          sudo apt-get install -y build-essential clang lld make dpkg-dev xz-utils unzip curl git libtinfo5
 
       - name: Setup Theos
         run: |
@@ -24,20 +24,18 @@ jobs:
 
       - name: Install iOS SDK
         run: |
-          SDK_URL="${{ secrets.IOS_SDK_URL }}"
-          if [ -z "$SDK_URL" ]; then
-            SDK_URL="${{ vars.IOS_SDK_URL }}"
-          fi
-          if [ -z "$SDK_URL" ]; then
-            echo "Set IOS_SDK_URL in Secrets or Variables"
-            exit 1
-          fi
           mkdir -p "$HOME/theos/sdks"
-          curl -fsSL "$SDK_URL" -o /tmp/sdk.archive
-          case "$SDK_URL" in
-            *.zip) unzip -q /tmp/sdk.archive -d "$HOME/theos/sdks" ;;
-            *) tar -xf /tmp/sdk.archive -C "$HOME/theos/sdks" ;;
-          esac
+          SDK_URL="${{ secrets.IOS_SDK_URL || vars.IOS_SDK_URL }}"
+          if [ -n "$SDK_URL" ]; then
+            curl -fsSL "$SDK_URL" -o /tmp/sdk.archive
+            case "$SDK_URL" in
+              *.zip) unzip -q /tmp/sdk.archive -d "$HOME/theos/sdks" ;;
+              *) tar -xf /tmp/sdk.archive -C "$HOME/theos/sdks" ;;
+            esac
+          else
+            git clone --depth 1 https://github.com/theos/sdks.git /tmp/theos-sdks
+            cp -r /tmp/theos-sdks/*.sdk "$HOME/theos/sdks/"
+          fi
           ls -la "$HOME/theos/sdks"
 
       - name: Build
