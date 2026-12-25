@@ -2,25 +2,55 @@ name: Build Dylib
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang lld make dpkg-dev libtinfo5
+          sudo apt-get install -y build-essential clang lld make dpkg-dev xz-utils curl libtinfo5
 
       - name: Setup Theos
         run: |
           git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
-          # // FILL: obtain this from your toolchain/SDK release and extract into $HOME/theos/toolchain/linux/iphone and $HOME/theos/sdks
+
+      - name: Install iOS SDK
+        run: |
+          mkdir -p "$HOME/theos/sdks"
+          # // FILL: obtain this from your SDK release/artifact URL (set IOS_SDK_URL in GitHub Actions Secrets)
+          curl -fsSL "${{ secrets.IOS_SDK_URL }}" -o /tmp/sdk.tar.xz
+          tar -xf /tmp/sdk.tar.xz -C "$HOME/theos/sdks"
+          ls -la "$HOME/theos/sdks"
+
+      - name: Install Toolchain (if needed)
+        if: env.HAS_TOOLCHAIN == 'true'
+        env:
+          HAS_TOOLCHAIN: "false"
+        run: |
+          mkdir -p "$HOME/theos/toolchain/linux/iphone"
+          # // FILL: obtain this from your toolchain release URL if your Makefile requires a custom toolchain
+          curl -fsSL "${{ secrets.IOS_TOOLCHAIN_URL }}" -o /tmp/toolchain.tar.xz
+          tar -xf /tmp/toolchain.tar.xz -C "$HOME/theos/toolchain/linux/iphone" --strip-components=1
 
       - name: Build
         run: |
+          export THEOS="$HOME/theos"
           chmod +x Make.sh
           ./Make.sh
+
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FFPanel5656-dylib
+          path: |
+            .theos/obj/**/FFPanel5656.dylib
+            packages/*.deb
+          if-no-files-found: error
